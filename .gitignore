@@ -1,0 +1,5 @@
+# written into every mod folder by Herdr
+*.d.ts
+jsconfig.json
+# your own settings
+local.json

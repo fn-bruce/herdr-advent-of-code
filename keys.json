@@ -1,0 +1,5 @@
+{
+  "global": {
+    "ctrl-alt-a": {"command": "pane.split", "args": {"direction": "right", "mod": "advent-of-code"}}
+  }
+}
