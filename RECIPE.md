@@ -8,8 +8,8 @@ it was right. Every action is on a key.
 
 ## What you see
 
-The pane has a 30px header bar (theme `chrome`, 11.5px `muted` text), a scrolling body padded 22px on the
-sides, and a footer strip listing the keys for the current screen (11px, the key in `foreground`, what it
+The pane has a 30px header bar (theme `chrome`, 11.5px `muted` text), a scrolling body padded 22px on the sides and capped at 860px wide (centered, so a
+full-screen pane reads as a column with margins), and a footer strip listing the keys for the current screen (11px, the key in `foreground`, what it
 does in `dim`).
 
 - **Header:** a gold `*` (`#ffff66`), then `Advent of Code · <year>` (on a day: `· day N · <title>`). On

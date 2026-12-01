@@ -36,6 +36,7 @@ const GAP_MS = 3000; // between requests
 const CAL_TTL = 10 * 60 * 1000;
 const LINE = 40; // scroll step
 const ROW = 17; // calendar line height
+const MAX_W = 860; // reading column; wider panes center it with side margins
 const GOLD = "#ffff66";
 
 const errText = (e) => String(e?.message ?? e);
@@ -754,7 +755,7 @@ export default class Aoc extends View {
       login: this.typing ? [["enter", "save"], ["esc", "stop typing"]] : [["o", "open login page"], ["i", "paste cookie"], ["c", this.session ? "cancel" : "browse logged out"], ["q", "close"]],
     }[v] ?? [];
 
-    const content = v_flex().w_full().px(22).pt(16).pb(40).gap(14).child(body)
+    const content = v_flex().w_full().max_w(MAX_W).px(22).pt(16).pb(40).gap(14).child(body)
       .when(Boolean(this.error) && (v !== "calendar" || Boolean(c)) && (v !== "day" || Boolean(this.page)), (el) => el.child(div().text_size(12).text_color(t.blocked).child(this.error)));
 
     return root.child(v_flex().size_full()
@@ -762,7 +763,7 @@ export default class Aoc extends View {
       .child(div().id("frame").relative().flex_1().min_h(0).overflow_hidden()
         .child(div().id("content").absolute().left(0).right(0).top(-this.y)
           .on_size_change((s, cx) => { this.contentH = s.height; this.scrollTo(this.y); cx.notify(); })
-          .child(content)))
+          .child(h_flex().w_full().justify_center().items_start().child(content))))
       .child(this.keyHint(t, hints)));
   }
 }
